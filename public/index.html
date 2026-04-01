@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dashboard en tiempo real para monitoreo de sensores ESP32 via WebSocket" />
+  <title>Sensor Dashboard — Real-Time Monitor</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── Header ─────────────────────────────────────────── -->
+  <header id="app-header">
+    <div class="header-left">
+      <div class="logo-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Sensor Dashboard</h1>
+        <p class="header-subtitle">Monitoreo en tiempo real — ESP32</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <span id="connection-badge" class="badge badge-disconnected">
+        <span class="badge-dot"></span>
+        Desconectado
+      </span>
+      <span id="client-count" class="badge badge-info" title="Clientes conectados">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span id="client-count-number">0</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- ─── Main Content ───────────────────────────────────── -->
+  <main id="app-main">
+
+    <!-- Sensor Cards -->
+    <section id="sensor-cards" class="card-grid">
+      <!-- Las tarjetas se generarán dinámicamente aquí -->
+    </section>
+
+    <!-- Panel de GPS Especial -->
+    <section id="gps-section" class="glass-panel" style="display: none; padding: 20px;">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <div class="card-icon" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </div>
+        <div>
+          <h2 style="font-size: 1rem; margin-bottom: 4px; color: #e2e8f0;">Ubicación GPS</h2>
+          <div style="font-size: 1.2rem; font-weight: 600; font-variant-numeric: tabular-nums;">
+            Lat: <span id="gps-lat" style="color: #10b981;">—</span> &nbsp;|&nbsp; 
+            Lng: <span id="gps-lng" style="color: #10b981;">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chart Area -->
+    <section id="chart-section" class="glass-panel">
+      <div class="panel-header">
+        <h2>Gráfico en Tiempo Real</h2>
+        <div class="panel-actions">
+          <button id="btn-clear-chart" class="btn-ghost" title="Limpiar historial">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            Limpiar
+          </button>
+        </div>
+      </div>
+      <div class="chart-wrapper">
+        <canvas id="sensorChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Bar Chart Area -->
+    <section id="bar-chart-section" class="glass-panel">
+      <div class="panel-header">
+        <h2>Valores Actuales — Barras</h2>
+      </div>
+      <div class="chart-wrapper chart-wrapper--small">
+        <canvas id="barChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Log -->
+    <section id="log-section" class="glass-panel">
+      <div class="panel-header">
+        <h2>Registro de Eventos</h2>
+        <button id="btn-clear-log" class="btn-ghost" title="Limpiar log">Limpiar</button>
+      </div>
+      <ul id="event-log" class="event-log"></ul>
+    </section>
+  </main>
+
+  <!-- ─── Footer ─────────────────────────────────────────── -->
+  <footer id="app-footer">
+    <p>Real-Time Sensor Dashboard &middot; ESP32 + WebSocket &middot; <span id="footer-year"></span></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

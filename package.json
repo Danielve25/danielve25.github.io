@@ -1,0 +1,15 @@
+{
+  "name": "real-time-sensors",
+  "version": "1.0.0",
+  "description": "Aplicación en tiempo real para monitoreo de sensores ESP32 via WebSockets",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "simulate": "node sensors/simulator.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.16.0"
+  }
+}
